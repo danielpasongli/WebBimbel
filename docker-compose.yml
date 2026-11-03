@@ -1,0 +1,16 @@
+# Opsional: menjalankan PostgreSQL lokal lewat Docker Desktop.
+#   docker compose up -d
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: bimbel
+    ports:
+      - "5432:5432"
+    volumes:
+      - bimbel-db:/var/lib/postgresql/data
+volumes:
+  bimbel-db:
