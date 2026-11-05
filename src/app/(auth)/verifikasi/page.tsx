@@ -25,7 +25,7 @@ export default async function Verifikasi({ searchParams }: { searchParams: Promi
       <h1 className="text-2xl font-bold">Periksa email kamu</h1>
       <p className="mt-3 text-slate-700">{sent ? "Kami sudah mengirim tautan verifikasi." : "Akun kamu belum terverifikasi."} Klik tautan di email untuk mengaktifkan pembelian paket.</p>
       {process.env.NODE_ENV !== "production" && (
-        <p className="mt-3 rounded bg-amber-50 p-3 text-sm text-amber-900">Mode lokal: email tidak benar-benar dikirim. Buka <Link href="/dev/mailbox" className="font-semibold underline">kotak surat developer</Link> untuk melihatnya.</p>
+        <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Mode lokal: email tidak benar-benar dikirim. Buka <Link href="/dev/mailbox" className="font-semibold underline">kotak surat developer</Link> untuk melihatnya.</p>
       )}
       {s && !s.user.emailVerifiedAt && (
         <ActionForm action={resendVerificationAction} className="mt-6">

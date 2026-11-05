@@ -27,7 +27,7 @@ export default async function MfaSetup({ searchParams }: { searchParams: Promise
   return (
     <>
       <h1 className="text-2xl font-bold">Aktifkan MFA staf</h1>
-      {wajib && <p className="mt-2 rounded bg-amber-50 p-3 text-sm text-amber-900">Akun staf wajib memakai verifikasi dua langkah sebelum membuka dashboard.</p>}
+      {wajib && <p className="mt-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Akun staf wajib memakai verifikasi dua langkah sebelum membuka dashboard.</p>}
       <p className="mt-2 text-sm text-slate-600">Gunakan aplikasi autentikator (Google Authenticator, Microsoft Authenticator, dsb.).</p>
       {!qr ? (
         <form action={startMfaSetupAction} className="mt-6"><button className="btn-primary w-full">Mulai setup</button></form>

@@ -28,7 +28,7 @@ export default async function NewForm() {
             <legend className="px-1 font-bold">{s} ({qvs.filter((q) => q.subtest === s).length} tersedia)</legend>
             <div className="max-h-80 space-y-1 overflow-y-auto">
               {qvs.filter((q) => q.subtest === s).map((q) => (
-                <label key={q.id} className="flex gap-2 rounded px-2 py-1 text-sm hover:bg-slate-50">
+                <label key={q.id} className="flex gap-2 rounded-xl px-2 py-1 text-sm hover:bg-slate-50">
                   <input type="checkbox" name="qv" value={q.id} className="mt-1" />
                   <span className="flex-1"><span className="text-xs text-slate-500">[{q.topic} · v{q.version}]</span> {q.stem.slice(0, 140)}{q.stem.length > 140 && "…"}</span>
                   {q.usedIn && <Badge>{q.usedIn.replace("simulation", "simulasi").replace("practice", "latihan")}</Badge>}

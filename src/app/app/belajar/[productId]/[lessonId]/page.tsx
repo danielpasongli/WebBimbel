@@ -17,19 +17,19 @@ export default async function LessonPage({ params }: { params: Promise<{ product
   const [done] = await db.select().from(schema.lessonProgress).where(and(eq(schema.lessonProgress.userId, user.id), eq(schema.lessonProgress.lessonId, l.id)));
   return (
     <article className="mx-auto max-w-3xl">
-      <Link href={`/app/belajar/${productId}`} className="text-sm text-brand-700 hover:underline">← Daftar materi</Link>
+      <Link href={`/app/belajar/${productId}`} className="back-link">Daftar materi</Link>
       <p className="mt-4 text-sm font-semibold text-slate-500">{l.topic}</p>
       <h1 className="mt-1 text-2xl font-bold">{l.title}</h1>
       <div className="card mt-6">
         {l.kind !== "text" && l.url && (
-          <p className="mb-4 rounded bg-slate-50 p-3 text-sm">
+          <p className="mb-4 rounded-xl bg-slate-50 p-3 text-sm">
             {l.kind === "video" ? "Video" : "Dokumen PDF"}: <a href={l.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline">buka di tab baru</a>
           </p>
         )}
         <RichText text={l.body} />
       </div>
       <div className="mt-6 flex items-center justify-between">
-        {done ? <p className="font-semibold text-emerald-600">✓ Materi ini sudah selesai</p> : (
+        {done ? <p className="done-mark">Materi ini sudah selesai</p> : (
           <form action={completeLessonAction}>
             <input type="hidden" name="lessonId" value={l.id} />
             <button className="btn-primary">Tandai selesai</button>

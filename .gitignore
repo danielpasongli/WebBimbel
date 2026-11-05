@@ -6,3 +6,12 @@ out
 *.tsbuildinfo
 next-env.d.ts
 coverage
+
+# Claude skills/agents lokal (impeccable)
+.claude/skills/
+.claude/agents/
+
+# Impeccable: screenshot review dan state sementara
+.impeccable/review/
+.impeccable/questions/
+.impeccable/decision-direction.json

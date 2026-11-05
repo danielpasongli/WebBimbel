@@ -21,7 +21,7 @@ export default async function Preflight({ params }: { params: Promise<{ eventId:
   const competitive = event.mode === "competitive";
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/app/tryout" className="text-sm text-brand-700 hover:underline">← Try out & latihan</Link>
+      <Link href="/app/tryout" className="back-link">Try out & latihan</Link>
       <PageHeader title={event.title} desc={<>{competitive ? "Try out kompetitif" : "Latihan"} · {pf.form.name}</>} />
       <div className="card space-y-4">
         <h2 className="font-bold">Sebelum mulai</h2>

@@ -34,7 +34,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
         <section className="card">
           <h2 className="text-lg font-bold">Isi paket</h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {p.features.split("\n").filter(Boolean).map((f) => <li key={f} className="flex gap-2"><span aria-hidden className="text-emerald-600">✓</span>{f}</li>)}
+            {p.features.split("\n").filter(Boolean).map((f) => <li key={f} className="flex gap-2"><svg aria-hidden width="14" height="14" viewBox="0 0 14 14" className="mt-[3px] shrink-0 text-brand-700"><path d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>{f}</li>)}
           </ul>
         </section>
         {lessons.length > 0 && (

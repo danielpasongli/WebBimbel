@@ -20,7 +20,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ code: 
   const latest = pays[0];
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/app/pesanan" className="text-sm text-brand-700 hover:underline">← Pesanan</Link>
+      <Link href="/app/pesanan" className="back-link">Pesanan</Link>
       <PageHeader title={`Order ${o.code}`} desc={`Dibuat ${fmtWIB(o.createdAt)}`} actions={<StatusBadge status={o.status} />} />
       {/* Halaman kembali dari gateway hanya menampilkan status server (PRD §6). */}
       {o.status === "AWAITING_PAYMENT" && (

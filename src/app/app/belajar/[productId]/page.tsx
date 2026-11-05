@@ -19,8 +19,8 @@ export default async function LessonList({ params }: { params: Promise<{ product
   return (
     <>
       <PageHeader title={p.name} desc={`${completed} dari ${lessons.length} materi selesai`} />
-      <div className="mb-6 h-2 rounded bg-slate-200" role="progressbar" aria-valuenow={completed} aria-valuemin={0} aria-valuemax={lessons.length} aria-label="Progres materi">
-        <div className="h-2 rounded bg-emerald-500" style={{ width: `${lessons.length ? (completed / lessons.length) * 100 : 0}%` }} />
+      <div className="mb-6 h-2 rounded-xl bg-slate-200" role="progressbar" aria-valuenow={completed} aria-valuemin={0} aria-valuemax={lessons.length} aria-label="Progres materi">
+        <div className="h-2 rounded-xl bg-white0" style={{ width: `${lessons.length ? (completed / lessons.length) * 100 : 0}%` }} />
       </div>
       {lessons.length === 0 && <Empty>Materi belum tersedia.</Empty>}
       <div className="space-y-6">
@@ -32,7 +32,7 @@ export default async function LessonList({ params }: { params: Promise<{ product
                 <li key={l.id}>
                   <Link href={`/app/belajar/${p.id}/${l.id}`} className="flex items-center justify-between px-5 py-3 hover:bg-slate-50">
                     <span>{l.title} <span className="ml-1 text-xs text-slate-400">({l.kind === "video" ? "video" : l.kind === "pdf" ? "PDF" : "teks"})</span></span>
-                    {done.has(l.id) ? <span className="text-sm font-semibold text-emerald-600">✓ Selesai</span> : <span className="text-sm text-slate-400">Belum</span>}
+                    {done.has(l.id) ? <span className="done-mark text-sm">Selesai</span> : <span className="text-sm text-slate-400">Belum</span>}
                   </Link>
                 </li>
               ))}

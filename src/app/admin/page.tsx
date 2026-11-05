@@ -52,7 +52,7 @@ export default async function AdminHome() {
               {(subAvg.rows as { code: string; avg: number; max: number }[]).map((r) => (
                 <li key={r.code}>
                   <div className="flex justify-between text-sm"><span className="font-semibold">{r.code}</span><span>{r.avg} / {r.max}</span></div>
-                  <div className="mt-1 h-2 rounded bg-slate-100"><div className="h-2 rounded bg-brand-500" style={{ width: `${(r.avg / r.max) * 100}%` }} /></div>
+                  <div className="mt-1 h-2 rounded-xl bg-slate-100"><div className="h-2 rounded-xl bg-brand-500" style={{ width: `${(r.avg / r.max) * 100}%` }} /></div>
                 </li>
               ))}
             </ul>

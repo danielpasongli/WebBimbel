@@ -206,7 +206,7 @@ export function ExamRoom({ attemptId }: { attemptId: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state?.attempt.deadline]);
 
-  if (loadError) return <div className="mx-auto max-w-lg card mt-10"><p role="alert" className="text-red-700">{loadError}</p><button className="btn-secondary mt-4" onClick={() => location.reload()}>Muat ulang</button></div>;
+  if (loadError) return <div className="mx-auto max-w-lg card mt-10"><p role="alert" className="text-tinta">{loadError}</p><button className="btn-secondary mt-4" onClick={() => location.reload()}>Muat ulang</button></div>;
   if (!state) return <p className="mt-10 text-center text-slate-500">Memuat ruang ujian…</p>;
 
   const qs = state.questions;
@@ -217,9 +217,9 @@ export function ExamRoom({ attemptId }: { attemptId: string }) {
   const anyFailed = Object.values(local).some((x) => x.status === "failed");
   const saveLabel = !online || Object.values(local).some((x) => x.status === "offline")
     ? { t: `Menunggu koneksi — ${unsaved} jawaban belum tersimpan`, c: "bg-amber-100 text-amber-900" }
-    : anyFailed ? { t: "Ada jawaban gagal disimpan — pilih ulang jawabannya", c: "bg-red-100 text-red-800" }
-    : unsaved > 0 ? { t: "Menyimpan…", c: "bg-brand-100 text-brand-800" }
-    : { t: "Semua jawaban tersimpan", c: "bg-emerald-100 text-emerald-800" };
+    : anyFailed ? { t: "Ada jawaban gagal disimpan — pilih ulang jawabannya", c: "bg-red-50 text-red-700" }
+    : unsaved > 0 ? { t: "Menyimpan…", c: "bg-brand-50 text-brand-700" }
+    : { t: "Semua jawaban tersimpan", c: "bg-emerald-50 text-emerald-700" };
   const fmt = (ms: number) => { const s = Math.max(0, Math.floor(ms / 1000)); const h = Math.floor(s / 3600); const m = Math.floor((s % 3600) / 60); const ss = s % 60; return `${h ? h + ":" : ""}${String(m).padStart(2, "0")}:${String(ss).padStart(2, "0")}`; };
 
   return (
@@ -234,14 +234,14 @@ export function ExamRoom({ attemptId }: { attemptId: string }) {
           <div className="flex items-center gap-3">
             <span role="status" className={cn("badge px-3 py-1", saveLabel.c)}>{saveLabel.t}</span>
             {remaining !== null && (
-              <span className={cn("rounded-md px-3 py-1 text-lg font-bold tabular-nums", remaining < 5 * 60000 ? "bg-red-600 text-white" : "bg-slate-900 text-white")} aria-label="Sisa waktu">
+              <span className={cn("rounded-xl px-3 py-1 text-xl font-extrabold tabular-nums", remaining < 5 * 60000 ? "bg-tinta text-white" : "bg-slate-900 text-white")} aria-label="Sisa waktu">
                 {fmt(remaining)}
               </span>
             )}
           </div>
         </div>
         {leaseLost && (
-          <div role="alert" className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+          <div role="alert" className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-slate-900">
             <span>Ujian ini sedang dibuka di tab/perangkat lain. Tampilan ini baca-saja.</span>
             <button className="btn-secondary btn-sm" onClick={() => acquire(true)}>Ambil alih di sini</button>
           </div>
@@ -253,24 +253,24 @@ export function ExamRoom({ attemptId }: { attemptId: string }) {
           <div className="flex items-center justify-between">
             <h2 id="judul-soal" className="text-sm font-semibold text-slate-500">Soal {q.position} dari {qs.length} · {q.subtest}</h2>
             <button
-              className={cn("btn-sm btn", lq?.flagged ? "bg-amber-400 text-amber-950" : "border border-slate-300 bg-white")}
+              className={cn("btn-sm btn", lq?.flagged ? "border border-amber-300 bg-amber-100 text-amber-900" : "border border-slate-400 bg-white text-slate-800")}
               disabled={!writable}
               aria-pressed={lq?.flagged ?? false}
               onClick={() => enqueue(q.id, { flagged: !lq?.flagged })}
             >
-              {lq?.flagged ? "★ Ragu-ragu" : "☆ Tandai ragu"}
+              <svg aria-hidden width="12" height="14" viewBox="0 0 12 14"><path d="M1.5 13V1.5h8l-2 3 2 3h-8" fill={lq?.flagged ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>{lq?.flagged ? "Ragu-ragu" : "Tandai ragu"}
             </button>
           </div>
           <fieldset className="mt-4">
-            <legend className="whitespace-pre-line text-base leading-7 text-slate-900">{q.stem}</legend>
+            <legend className="whitespace-pre-line font-serif text-lg leading-8 text-slate-950">{q.stem}</legend>
             <div className="mt-5 space-y-2">
               {q.options.map((o) => {
                 const checked = lq?.optionId === o.id;
                 return (
-                  <label key={o.id} className={cn("flex cursor-pointer gap-3 rounded-lg border p-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2", checked ? "border-brand-500 bg-brand-50" : "border-slate-200 hover:bg-slate-50", !writable && "cursor-not-allowed opacity-70")}>
+                  <label key={o.id} className={cn("flex cursor-pointer items-center gap-3 rounded-xl border p-3 font-serif text-[1.0625rem] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2", checked ? "border-brand-700 bg-brand-50 text-brand-900" : "border-slate-300 hover:border-slate-500 hover:bg-slate-50", !writable && "cursor-not-allowed opacity-70")}>
                     <input type="radio" name={`q-${q.id}`} className="sr-only" checked={checked} disabled={!writable} onChange={() => enqueue(q.id, { optionId: o.id })} />
                     <span aria-hidden className={cn("bubble h-7 w-7 text-xs", checked && "bubble-filled")}>{o.label}</span>
-                    <span className="pt-0.5"><span className="sr-only">{o.label}. </span>{o.text}</span>
+                    <span><span className="sr-only">{o.label}. </span>{o.text}</span>
                   </label>
                 );
               })}
@@ -280,9 +280,9 @@ export function ExamRoom({ attemptId }: { attemptId: string }) {
             <button className="mt-3 text-sm text-slate-500 underline" onClick={() => enqueue(q.id, { optionId: null })}>Kosongkan jawaban</button>
           )}
           <div className="mt-6 flex justify-between gap-2">
-            <button className="btn-secondary" disabled={current === 0} onClick={() => setCurrent((c) => c - 1)}>← Sebelumnya</button>
+            <button className="btn-secondary" disabled={current === 0} onClick={() => setCurrent((c) => c - 1)}><svg aria-hidden width="14" height="10" viewBox="0 0 14 10"><path d="M13 5H1m4-4L1 5l4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>Sebelumnya</button>
             {current < qs.length - 1
-              ? <button className="btn-primary" onClick={() => setCurrent((c) => c + 1)}>Berikutnya →</button>
+              ? <button className="btn-primary" onClick={() => setCurrent((c) => c + 1)}>Berikutnya<svg aria-hidden width="14" height="10" viewBox="0 0 14 10"><path d="M1 5h12M9 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
               : <button className="btn-primary" disabled={!writable} onClick={() => setShowSubmit(true)}>Selesai & kumpulkan</button>}
           </div>
         </section>
@@ -292,7 +292,7 @@ export function ExamRoom({ attemptId }: { attemptId: string }) {
           {state.attempt.subtests.map((st) => (
             <div key={st.code} className="mt-4">
               <p className="mb-2 text-xs font-bold uppercase text-slate-500">{st.code}</p>
-              <div className="grid grid-cols-8 gap-1 lg:grid-cols-6">
+              <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-8 lg:grid-cols-5">
                 {qs.map((x, i) => x.subtest !== st.code ? null : (
                   <button
                     key={x.id}
@@ -300,10 +300,10 @@ export function ExamRoom({ attemptId }: { attemptId: string }) {
                     aria-label={`Soal ${x.position}${local[x.id]?.optionId ? ", dijawab" : ", belum dijawab"}${local[x.id]?.flagged ? ", ragu" : ""}`}
                     aria-current={i === current ? "true" : undefined}
                     className={cn(
-                      "mx-auto grid h-8 w-8 place-items-center rounded-full border-[1.5px] text-xs font-semibold tabular-nums",
-                      local[x.id]?.flagged ? "border-amber-500 bg-amber-400 text-amber-950" : local[x.id]?.optionId ? "border-slate-900 bg-slate-900 text-white" : "border-brand-400 bg-white text-brand-700",
+                      "mx-auto grid h-11 w-11 place-items-center rounded-full border-[1.5px] font-serif text-sm font-bold tabular-nums lg:h-9 lg:w-9",
+                      local[x.id]?.flagged ? "border-amber-300 bg-amber-100 text-amber-900" : local[x.id]?.optionId ? "pen-ring" : "border-slate-400 bg-white text-slate-700",
                       i === current && "ring-2 ring-brand-600 ring-offset-2",
-                      local[x.id] && local[x.id].rev > local[x.id].acked && "outline outline-2 outline-dashed outline-amber-500",
+                      local[x.id] && local[x.id].rev > local[x.id].acked && "outline outline-2 outline-dashed outline-tinta",
                     )}
                   >
                     {x.position}
@@ -313,7 +313,7 @@ export function ExamRoom({ attemptId }: { attemptId: string }) {
             </div>
           ))}
           <div className="mt-4 space-y-1 text-xs text-slate-500">
-            <p><span className="mr-1 inline-block h-3 w-3 rounded-full bg-slate-900 align-middle" /> dijawab <span className="ml-2 mr-1 inline-block h-3 w-3 rounded-full bg-amber-400 align-middle" /> ragu <span className="ml-2 mr-1 inline-block h-3 w-3 rounded-full outline outline-2 outline-dashed outline-amber-500 align-middle" /> belum tersimpan</p>
+            <p><span className="mr-1 inline-block h-3 w-3 rounded-full pen-ring align-middle" /> dijawab <span className="ml-2 mr-1 inline-block h-3 w-3 rounded-full border border-amber-300 bg-amber-100 align-middle" /> ragu <span className="ml-2 mr-1 inline-block h-3 w-3 rounded-full outline outline-2 outline-dashed outline-tinta align-middle" /> belum tersimpan</p>
           </div>
           <button className="btn-primary mt-4 w-full" disabled={!writable || submitting} onClick={() => setShowSubmit(true)}>Selesai & kumpulkan</button>
         </aside>
@@ -328,7 +328,7 @@ export function ExamRoom({ attemptId }: { attemptId: string }) {
               <li>Belum dijawab: <b>{qs.length - answered}</b> (bernilai 0)</li>
               <li>Ditandai ragu: <b>{flagged}</b></li>
             </ul>
-            {unsaved > 0 && <p role="alert" className="mt-3 rounded bg-amber-50 p-2 text-sm text-amber-900">{unsaved} jawaban belum diakui server. Kami akan mencoba menyimpannya dulu; jawaban yang gagal tersimpan tidak ikut dinilai.</p>}
+            {unsaved > 0 && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-2 text-sm text-slate-900">{unsaved} jawaban belum diakui server. Kami akan mencoba menyimpannya dulu; jawaban yang gagal tersimpan tidak ikut dinilai.</p>}
             <p className="mt-3 text-sm text-slate-600">Setelah dikumpulkan, jawaban tidak dapat diubah.</p>
             <div className="mt-5 flex justify-end gap-2">
               <button className="btn-secondary" disabled={submitting} onClick={() => setShowSubmit(false)}>Kembali</button>

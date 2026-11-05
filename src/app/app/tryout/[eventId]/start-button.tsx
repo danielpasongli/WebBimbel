@@ -28,10 +28,10 @@ export function StartButton({ eventId, competitive }: { eventId: string; competi
 
   if (!confirming) return <button className="btn-primary w-full sm:w-auto" onClick={() => setConfirming(true)}>Mulai</button>;
   return (
-    <div className="rounded-lg border border-brand-200 bg-brand-50 p-4" role="alertdialog" aria-labelledby="konfirmasi-mulai">
+    <div className="rounded-xl border border-brand-200 bg-brand-50 p-4" role="alertdialog" aria-labelledby="konfirmasi-mulai">
       <p id="konfirmasi-mulai" className="font-semibold">Mulai sekarang?</p>
       <p className="mt-1 text-sm text-slate-700">Timer langsung berjalan dan tidak bisa dijeda.{competitive && " Kuota try out berkurang 1."}</p>
-      {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="mt-2 text-sm text-tinta">{error}</p>}
       <div className="mt-3 flex gap-2">
         <button className="btn-primary" disabled={busy} onClick={start}>{busy ? "Menyiapkan…" : "Ya, mulai"}</button>
         <button className="btn-secondary" disabled={busy} onClick={() => setConfirming(false)}>Batal</button>

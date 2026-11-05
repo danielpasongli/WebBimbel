@@ -18,7 +18,7 @@ export default async function Masuk({ searchParams }: { searchParams: Promise<{ 
       </ActionForm>
       <p className="mt-4 text-center text-sm"><Link href="/lupa-password" className="text-brand-700 hover:underline">Lupa password?</Link></p>
       {process.env.NODE_ENV !== "production" && (
-        <div className="mt-6 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">
+        <div className="mt-6 rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
           <p className="font-semibold">Akun demo (lokal):</p>
           <p>admin@bimbel.local / Admin#12345 — Super Admin</p>
           <p>kakak@bimbel.local / Owner#12345 — Owner/Pengajar</p>

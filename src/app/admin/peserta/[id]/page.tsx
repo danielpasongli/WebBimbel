@@ -26,14 +26,14 @@ export default async function PesertaDetail({ params }: { params: Promise<{ id: 
   const consents = await db.select().from(schema.consents).where(eq(schema.consents.userId, id)).orderBy(desc(schema.consents.createdAt));
   return (
     <>
-      <Link href="/admin/peserta" className="text-sm text-brand-700 hover:underline">← Peserta</Link>
+      <Link href="/admin/peserta" className="back-link">Peserta</Link>
       <PageHeader title={u.name} desc={<>{u.email} · {u.track} · <StatusBadge status={u.status} /> · daftar {fmtWIB(u.createdAt)}</>} />
       <div className="grid gap-6 xl:grid-cols-2">
         <section className="card">
           <h2 className="font-bold">Akses paket</h2>
           <ul className="mt-3 space-y-3 text-sm">
             {ents.map(({ e, p }) => (
-              <li key={e.id} className="rounded border border-slate-200 p-3">
+              <li key={e.id} className="rounded-xl border border-slate-200 p-3">
                 <div className="flex justify-between"><b>{p.name}</b><StatusBadge status={e.status} /></div>
                 <p className="text-slate-600">Sumber {e.source}{e.reason && ` — ${e.reason}`} · s.d. {fmtWIB(e.endsAt)} · kuota {e.examQuota - e.quotaUsed}/{e.examQuota}</p>
                 {can(me.role, "entitlement.manual") && e.quotaUsed > 0 && (

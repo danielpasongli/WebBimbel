@@ -56,7 +56,7 @@ export default async function HasilDetail({ params, searchParams }: { params: Pr
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link href="/app/hasil" className="text-sm text-brand-700 hover:underline">← Riwayat</Link>
+      <Link href="/app/hasil" className="back-link">Riwayat</Link>
       <PageHeader title={a.snapshot.event.title} desc={<>{profile.name} · selesai {fmtWIB(a.finalizedAt)} · {a.finalizeReason === "deadline_expired" ? "dikumpulkan otomatis saat waktu habis" : "dikumpulkan manual"}</>} />
       {!sv ? (
         <Alert tone="blue" title="Skor sedang diproses">Jawaban kamu sudah terkunci. Muat ulang halaman ini dalam beberapa saat.</Alert>
@@ -65,8 +65,8 @@ export default async function HasilDetail({ params, searchParams }: { params: Pr
           <section className="card">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-sm text-slate-500">Total skor</p>
-                <p className="text-4xl font-extrabold">{sv.total}<span className="text-lg font-semibold text-slate-400"> / {sv.maxTotal}</span></p>
+                <p className="text-xs font-extrabold uppercase tracking-wide text-slate-600">Total skor</p>
+                <p className="mt-1"><span className="text-5xl font-extrabold leading-none text-slate-950">{sv.total}</span><span className="text-lg font-bold text-slate-500"> / {sv.maxTotal}</span></p>
               </div>
               <Badge tone={a.mode === "competitive" ? "purple" : "gray"}>{a.mode === "competitive" ? "Percobaan kompetitif" : "Latihan"}</Badge>
             </div>
@@ -77,15 +77,15 @@ export default async function HasilDetail({ params, searchParams }: { params: Pr
                   <div key={s.code}>
                     <div className="flex justify-between text-sm">
                       <span className="font-semibold">{s.code} <span className="font-normal text-slate-500">· {s.correct} benar/terbaik dari {s.total} · {s.answered} dijawab</span></span>
-                      <span>{s.score} / {s.max}{fullForm && min !== undefined && <span className="text-slate-400"> (ambang {min})</span>}</span>
+                      <span className="tabular-nums"><b>{s.score}</b> / {s.max}{fullForm && min !== undefined && <span className="text-slate-500"> · ambang {min}</span>}</span>
                     </div>
-                    <div className="mt-1 h-2.5 rounded bg-slate-100"><div className={cn("h-2.5 rounded", fullForm && min !== undefined && s.score < min ? "bg-red-500" : "bg-brand-500")} style={{ width: `${s.max ? (s.score / s.max) * 100 : 0}%` }} /></div>
+                    <div className="relative mt-2 h-2.5 rounded-full bg-slate-100"><div className={cn("h-2.5", fullForm && min !== undefined && s.score < min ? "bg-red-500" : "bg-brand-600")} style={{ width: `${s.max ? (s.score / s.max) * 100 : 0}%` }} />{fullForm && min !== undefined && s.max > 0 && <span aria-hidden className="absolute -top-1 h-[18px] w-0.5 rounded-full bg-slate-900" style={{ left: `${(min / s.max) * 100}%` }} />}</div>
                   </div>
                 );
               })}
             </div>
             {fullForm ? (
-              <p className={cn("mt-6 rounded-lg px-4 py-3 text-sm font-semibold", sv.thresholdStatus === "met" ? "bg-emerald-50 text-emerald-800" : sv.thresholdStatus === "not_met" ? "bg-red-50 text-red-800" : "bg-slate-100 text-slate-700")}>
+              <p className={cn("mt-6 rounded-xl px-4 py-3 text-sm font-semibold", sv.thresholdStatus === "met" ? "bg-emerald-50 text-emerald-800" : sv.thresholdStatus === "not_met" ? "bg-red-50 text-red-700" : "bg-slate-100 text-slate-700")}>
                 {THRESHOLD_LABEL[sv.thresholdStatus as keyof typeof THRESHOLD_LABEL]} — {profile.name}
               </p>
             ) : <p className="mt-6 text-sm text-slate-500">Latihan ini tidak memakai komposisi penuh, sehingga status ambang tidak dievaluasi.</p>}
@@ -105,7 +105,7 @@ export default async function HasilDetail({ params, searchParams }: { params: Pr
       <section className="mt-8">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold">Pembahasan</h2>
-          {released && <div className="flex gap-2 text-sm"><Link href="?" className={cn("btn-sm btn", !filter ? "bg-slate-900 text-white" : "btn-secondary")}>Semua</Link><Link href="?filter=salah" className={cn("btn-sm btn", filter === "salah" ? "bg-slate-900 text-white" : "btn-secondary")}>Salah/belum maksimal</Link></div>}
+          {released && <div className="flex gap-2 text-sm"><Link href="?" className={cn("btn-sm btn", !filter ? "bg-brand-600 text-white" : "btn-secondary")}>Semua</Link><Link href="?filter=salah" className={cn("btn-sm btn", filter === "salah" ? "bg-brand-600 text-white" : "btn-secondary")}>Salah/belum maksimal</Link></div>}
         </div>
         {!released ? (
           <Alert tone="blue">Pembahasan try out kompetitif dirilis setelah seluruh jendela event berakhir: {fmtWIB(a.snapshot.event.releaseAt)}.</Alert>
@@ -116,17 +116,21 @@ export default async function HasilDetail({ params, searchParams }: { params: Pr
               return (
                 <li key={q.id} className="card">
                   <p className="text-xs font-semibold text-slate-500">Soal {q.position} · {q.subtest} {cancelled && <Badge tone="red">Dibatalkan</Badge>}</p>
-                  <p className="mt-2 whitespace-pre-line">{stem}</p>
-                  <ul className="mt-3 space-y-1 text-sm">
+                  <p className="mt-2 whitespace-pre-line font-serif text-[1.0625rem] leading-7">{stem}</p>
+                  <ul className="mt-3 space-y-1.5 font-serif">
                     {options.map((o, i) => (
-                      <li key={o.id} className={cn("rounded border px-3 py-2", o.weight === max ? "border-emerald-300 bg-emerald-50" : o.id === chosen ? "border-red-300 bg-red-50" : "border-slate-200")}>
-                        <b>{String.fromCharCode(65 + i)}.</b> {o.text}
-                        <span className="float-right text-xs text-slate-500">{o.id === chosen && "jawabanmu · "}{q.subtest === "TKP" ? `bobot ${o.weight}` : o.weight === max ? "kunci" : ""}</span>
+                      <li key={o.id} className="flex items-baseline gap-3">
+                        <span className={cn("inline-grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold", o.id === chosen && "pen-ring")}>{String.fromCharCode(65 + i)}</span>
+                        <span className={cn("flex-1", o.id === chosen && "text-brand-800")}>{o.text}{o.id === chosen && <span className="sr-only"> (jawabanmu)</span>}</span>
+                        <span className="text-sm font-bold text-brand-700">{q.subtest === "TKP" ? `+${o.weight}` : o.weight === max ? <span className="done-mark text-sm font-sans">kunci</span> : ""}</span>
                       </li>
                     ))}
                   </ul>
                   {!chosen && <p className="mt-2 text-xs text-amber-700">Tidak dijawab (nilai 0)</p>}
-                  <div className="mt-3 rounded bg-slate-50 p-3 text-sm"><RichText text={explanation} /></div>
+                  <details className="group mt-4 border-t border-dashed border-slate-300 pt-3">
+                    <summary className="btn-secondary btn-sm cursor-pointer list-none group-open:border-brand-200 group-open:bg-brand-50 group-open:text-brand-700">Buka pembahasan</summary>
+                    <div className="mt-3 text-sm"><RichText text={explanation} /></div>
+                  </details>
                   <Link href={`/app/bantuan?attempt=${a.id}&soal=${q.position}`} className="mt-2 inline-block text-xs text-slate-500 underline">Laporkan soal ini</Link>
                 </li>
               );

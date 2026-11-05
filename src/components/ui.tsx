@@ -5,7 +5,7 @@ export function PageHeader({ title, desc, actions }: { title: string; desc?: Rea
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
+        <h1 className="text-2xl text-slate-900 sm:text-3xl">{title}</h1>
         {desc && <p className="mt-1 text-sm text-slate-600">{desc}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -15,11 +15,11 @@ export function PageHeader({ title, desc, actions }: { title: string; desc?: Rea
 
 const tones = {
   gray: "bg-slate-100 text-slate-700",
-  blue: "bg-brand-100 text-brand-800",
-  green: "bg-emerald-100 text-emerald-800",
-  yellow: "bg-amber-100 text-amber-800",
-  red: "bg-red-100 text-red-800",
-  purple: "bg-violet-100 text-violet-800",
+  blue: "bg-brand-50 text-brand-700",
+  green: "bg-emerald-50 text-emerald-700",
+  yellow: "bg-amber-50 text-amber-800",
+  red: "bg-red-50 text-red-700",
+  purple: "bg-indigo-50 text-indigo-700",
 } as const;
 
 export function Badge({ tone = "gray", children }: { tone?: keyof typeof tones; children: React.ReactNode }) {
@@ -31,10 +31,10 @@ export function Alert({ tone = "blue", title, children }: { tone?: "blue" | "gre
     blue: "border-brand-200 bg-brand-50 text-brand-900",
     green: "border-emerald-200 bg-emerald-50 text-emerald-900",
     yellow: "border-amber-200 bg-amber-50 text-amber-900",
-    red: "border-red-200 bg-red-50 text-red-900",
+    red: "border-red-200 bg-red-50 text-red-800",
   };
   return (
-    <div role={tone === "red" ? "alert" : "status"} className={cn("rounded-lg border px-4 py-3 text-sm", map[tone])}>
+    <div role={tone === "red" ? "alert" : "status"} className={cn("rounded-xl border px-4 py-3 text-sm", map[tone])}>
       {title && <p className="font-semibold">{title}</p>}
       {children && <div className={title ? "mt-1" : ""}>{children}</div>}
     </div>
@@ -44,16 +44,16 @@ export function Alert({ tone = "blue", title, children }: { tone?: "blue" | "gre
 export function Stat({ label, value, hint, href }: { label: string; value: React.ReactNode; hint?: string; href?: string }) {
   const body = (
     <div className="card h-full">
-      <p className="text-sm font-medium text-slate-600">{label}</p>
-      <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">{value}</p>
+      <p className="text-sm font-medium text-slate-500">{label}</p>
+      <p className="mt-1 text-3xl font-extrabold tabular-nums text-slate-900">{value}</p>
       {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
     </div>
   );
-  return href ? <Link href={href} className="block hover:opacity-90">{body}</Link> : body;
+  return href ? <Link href={href} className="block rounded-2xl transition-shadow hover:shadow-md">{body}</Link> : body;
 }
 
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">{children}</div>;
+  return <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">{children}</div>;
 }
 
 export function Field({ label, name, hint, children }: { label: string; name?: string; hint?: string; children: React.ReactNode }) {

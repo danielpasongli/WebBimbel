@@ -30,7 +30,7 @@ export default async function Sistem() {
           <table className="table">
             <thead><tr><th>Jenis</th><th>Status</th><th>Percobaan</th><th>Error terakhir</th><th>Diperbarui</th><th /></tr></thead>
             <tbody>{jobs.map((j) => (
-              <tr key={j.id}><td className="font-mono text-xs">{j.type}</td><td><StatusBadge status={j.status} /></td><td>{j.attempts}/{j.maxAttempts}</td><td className="max-w-xs truncate text-xs text-red-700">{j.lastError}</td><td className="text-xs">{fmtWIB(j.updatedAt)}</td>
+              <tr key={j.id}><td className="font-mono text-xs">{j.type}</td><td><StatusBadge status={j.status} /></td><td>{j.attempts}/{j.maxAttempts}</td><td className="max-w-xs truncate text-xs text-tinta">{j.lastError}</td><td className="text-xs">{fmtWIB(j.updatedAt)}</td>
                 <td>{j.status === "failed" && <ActionForm action={retryJobAction}><input type="hidden" name="jobId" value={j.id} /><SubmitButton className="btn-secondary btn-sm">Retry</SubmitButton></ActionForm>}</td></tr>
             ))}</tbody>
           </table>
@@ -42,7 +42,7 @@ export default async function Sistem() {
           <table className="table">
             <thead><tr><th>Diterima</th><th>Ref</th><th>Status provider</th><th>Signature</th><th>Hasil</th><th>Catatan</th></tr></thead>
             <tbody>{events.map((e) => (
-              <tr key={e.id}><td className="text-xs">{fmtWIB(e.receivedAt)}</td><td className="font-mono text-xs">{e.providerRef}</td><td>{(e.payload as { transaction_status?: string }).transaction_status}</td><td>{e.signatureOk ? "valid" : <b className="text-red-700">tidak valid</b>}</td><td><StatusBadge status={e.status} /></td><td className="text-xs">{e.note}</td></tr>
+              <tr key={e.id}><td className="text-xs">{fmtWIB(e.receivedAt)}</td><td className="font-mono text-xs">{e.providerRef}</td><td>{(e.payload as { transaction_status?: string }).transaction_status}</td><td>{e.signatureOk ? "valid" : <b className="text-tinta">tidak valid</b>}</td><td><StatusBadge status={e.status} /></td><td className="text-xs">{e.note}</td></tr>
             ))}</tbody>
           </table>
         </div>

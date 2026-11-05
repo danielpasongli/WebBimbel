@@ -38,7 +38,7 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
                 <div><label className="label" htmlFor="amount">Harga final (Rp)</label><input className="input" type="number" min={1000} step={1} id="amount" name="amount" required /></div>
                 <SubmitButton className="btn-primary btn-sm">Tetapkan harga</SubmitButton>
               </ActionForm>
-              <ul className="mt-4 space-y-1 text-sm">{prices.map((pv) => <li key={pv.id} className="flex justify-between"><span>{rupiah(pv.amount)}{pv.active && <b className="ml-2 text-emerald-700">aktif</b>}</span><span className="text-xs text-slate-500">{fmtWIB(pv.createdAt)}</span></li>)}</ul>
+              <ul className="mt-4 space-y-1 text-sm">{prices.map((pv) => <li key={pv.id} className="flex justify-between"><span>{rupiah(pv.amount)}{pv.active && <b className="ml-2 text-slate-900">aktif</b>}</span><span className="text-xs text-slate-500">{fmtWIB(pv.createdAt)}</span></li>)}</ul>
             </section>
           )}
         </div>

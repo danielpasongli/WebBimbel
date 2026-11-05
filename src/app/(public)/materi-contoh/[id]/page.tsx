@@ -13,7 +13,7 @@ export default async function PreviewLesson({ params }: { params: Promise<{ id: 
   if (!row || row.l.status !== "PUBLISHED" || !(row.l.isPreview || row.p.isFree)) notFound();
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
-      <Link href={`/paket/${row.p.slug}`} className="text-sm text-brand-700 hover:underline">← {row.p.name}</Link>
+      <Link href={`/paket/${row.p.slug}`} className="back-link">{row.p.name}</Link>
       <p className="mt-4 text-sm font-semibold text-slate-500">{row.l.topic} · Materi contoh</p>
       <h1 className="mt-1 text-3xl font-bold">{row.l.title}</h1>
       <div className="card mt-6"><RichText text={row.l.body} /></div>

@@ -45,7 +45,7 @@ export default async function Bantuan({ searchParams }: { searchParams: Promise<
                   <div className="flex items-start justify-between gap-2"><p className="font-semibold">{t.subject}</p><StatusBadge status={t.status} /></div>
                   <p className="text-xs text-slate-500">{t.category} · {fmtWIB(t.createdAt)}</p>
                   <p className="mt-2 whitespace-pre-line text-sm">{t.body}</p>
-                  {t.resolution && <p className="mt-3 rounded bg-emerald-50 p-2 text-sm text-emerald-900"><b>Balasan:</b> {t.resolution}</p>}
+                  {t.resolution && <p className="mt-3 rounded-xl bg-white p-2 text-sm text-slate-900"><b>Balasan:</b> {t.resolution}</p>}
                 </li>
               ))}
             </ul>
