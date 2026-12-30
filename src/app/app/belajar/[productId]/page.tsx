@@ -20,7 +20,7 @@ export default async function LessonList({ params }: { params: Promise<{ product
     <>
       <PageHeader title={p.name} desc={`${completed} dari ${lessons.length} materi selesai`} />
       <div className="mb-6 h-2 rounded-xl bg-slate-200" role="progressbar" aria-valuenow={completed} aria-valuemin={0} aria-valuemax={lessons.length} aria-label="Progres materi">
-        <div className="h-2 rounded-xl bg-white0" style={{ width: `${lessons.length ? (completed / lessons.length) * 100 : 0}%` }} />
+        <div className="h-2 rounded-xl bg-brand-600" style={{ width: `${lessons.length ? (completed / lessons.length) * 100 : 0}%` }} />
       </div>
       {lessons.length === 0 && <Empty>Materi belum tersedia.</Empty>}
       <div className="space-y-6">
